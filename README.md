@@ -17,6 +17,36 @@ The goal is simple: find the secret number. Kate reacts to how well (or badly) y
 | **Gaslight** | Kate sometimes lies. Decide which hints you can trust. |
 | **???** | You'll have to earn this one. |
 
+## The Customs Update (v5.2)
+
+You decide how hard the hunt is.
+
+- **Your own range:** in Normal and Timebound modes, pick the lowest and highest numbers the secret can fall between.
+- **Your own timer:** when playing a custom range in Timebound, you can also set the countdown in seconds.
+- **Edge cases with personality:** negative numbers and non-numbers are rejected, and a reversed range gets its own response instead of a crash.
+
+Custom games show your range and attempts at the end, and don't count towards high scores.
+
+## The Aftermath: endings that stick
+
+Endgame is a one-time event. Win or lose, you don't get to replay it, and losing changes the game for good.
+
+<details>
+<summary><strong>Spoiler: what happens if you fail</strong></summary>
+
+<br>
+
+You lose Kate, permanently.
+
+- The game closes after the final scene.
+- The next time you open it, you're met with a one-time screen: *The Aftermath*.
+- Kate is gone from Normal, Timebound and Gaslight modes, along with her roasts, reactions and rematch taunts.
+- Jokingo takes her place in a different voice, with a plain dialogue box and no character on screen.
+
+Restarting the game doesn't bring her back, because the outcome is saved to disk.
+
+</details>
+
 ## Features
 
 - Spoken dialogue through text-to-speech, plus recorded voice lines for key story moments
@@ -84,8 +114,8 @@ To start the story over, follow the reset values in [`new_game.txt`](new_game.tx
 | 3.0 | Expanded roasts |
 | 4.0 | Timebound, Gaslight and Endgame modes |
 | 5.0 | Pygame interface overhaul |
-| 5.1 | Aftermath update |
-| 5.2 | Custom ranges and final polish |
+| 5.1 | The Aftermath Update: permanent consequences for the Endgame |
+| 5.2 | The Customs Update: custom ranges and timers, plus final polish |
 
 Versions 1.0 to 3.0 are in my [Mini-Projects](https://github.com/adityapawar1123/Mini-Projects) repository.
 
