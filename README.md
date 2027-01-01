@@ -1,116 +1,108 @@
-🎯 The Perfect Guess (TPG) v5.2
-A chaotic, roast-filled number guessing game made entirely in Python + Pygame.
+# The Perfect Guess (TPG) v5.2
 
-What started as a basic CLI mini-project evolved into a full indie-style game... with UI, music, art, and an unhinged AI named Kate.
-(Yes, she will roast you. No, you can't stop her.)
+**A story-driven, roast-filled number guessing game built solo in Python and Pygame.**
 
-🚀 About the Game
-This isn't your average guessing game.
+[Play on itch.io](https://drdev1123.itch.io/the-perfect-guess) · [Watch the trailer](https://youtu.be/wmpNIwv5Z0A)
 
-You’ll get:
-• 📣 Voice lines and roasts (text + TTS)
-• 🕹️ Multiple game modes
-• 🎨 Fully custom-made pixel art UI (Aseprite)
-• 🎵 Custom music and sound effects (BeepBox + Pygame.mixer)
-• 💬 Dynamic prompts, dialogues, and reactions based on performance
-• And LORE??!!
+It began as a small command-line exercise while I was learning Python. It grew into a full game with its own pixel art, music, voice lines, a host named Kate and a story hiding underneath. I made the code, art, music and writing myself.
 
-Built solo from scratch. Code, art, music — everything.
-This project is a love letter to gamedev, and to finally finishing what you start.
+## The game
 
-🧠 Game Modes
-Normal Mode: Classic guessing, chill vibes.
+The goal is simple: find the secret number. Kate reacts to how well (or badly) you do it, and she does not hold back.
 
-Timebound Mode: Guess before the timer runs out.
+| Mode | The challenge |
+|---|---|
+| **Normal** | Classic higher-or-lower. Choose Easy (1–100), Medium (1–500), Hard (1–1000) or your own range. |
+| **Timebound** | The same hunt against a countdown of 10, 20, 30 or 40 seconds, with custom timers for custom ranges. |
+| **Gaslight** | Kate sometimes lies. Decide which hints you can trust. |
+| **???** | You'll have to earn this one. |
 
-Gaslight Mode: Did she just lie?
+## Features
 
-???: Unlocked through Gaslight Mode
+- Spoken dialogue through text-to-speech, plus recorded voice lines for key story moments
+- Reactions that change with your performance and input, including invalid or negative numbers
+- Hand-made pixel art with animated backgrounds, custom buttons and screen transitions
+- Original soundtrack that shifts with the mode, including when Timebound reaches its last 10 seconds
+- Best scores saved per difficulty in Normal and Gaslight modes
+- Progress that persists between sessions, so the game remembers what you've done
 
-Each mode has unique voice lines, music, logic, and personality.
+## Built with
 
-🛠️ Tech Stack
-• Language: Python 3.x
-• Libraries:
+| Tool | Role |
+|---|---|
+| Python 3 | Game logic and state |
+| Pygame | Rendering, input, animation and audio |
+| pyttsx3 | Text-to-speech for in-game dialogue |
+| `threading` | Countdown timer and music playback |
+| Plain text files | Saving scores and story progress |
+| Aseprite | Pixel art |
+| BeepBox | Music |
+| pydub | Editing audio assets |
+| PyInstaller | Packaging the Windows build (`--onedir`) |
 
-pygame (UI, input handling, animations)
+## Project structure
 
-pyttsx3 (text-to-speech)
+```
+The Perfect Guess Game/
+├── TPG 4.0/          # Earlier terminal version
+└── TPG 5.0/          # Current Pygame version
+    ├── main.py       # Entry point and menus
+    ├── modes/        # Logic, dialogue and high scores for each mode
+    ├── audio/        # Music, sound effects and voice lines
+    ├── UI/           # Pixel art, fonts and button components
+    ├── data/         # Shared prompts and saved state
+    └── game_icon/    # Window and taskbar icons
+```
 
-pydub (to edit some of the repetitive audio files)
+## Play it
 
-random, time, os, threading, sys (core functionality)
+### Windows build
 
-🗂️ Project Structure
-📁 audio/ → Music + SFX
-📁 UI/ → Custom pixel art assets
-📁 data/ → Text files for win/loss tracking & game state
-📁 modes/ → Game mode logic, prompts, roasts, highscores, etc.
-📁 game_icon/ → Window/taskbar icons
-📄 ThePerfectGuess.exe → Main executable (in release build)
+Download it from [itch.io](https://drdev1123.itch.io/the-perfect-guess) or the repository's Releases tab.
 
-🛡️ IMPORTANT (For First-Time Launch):
-When you run the game for the first time, Windows might show a "Windows protected your PC" warning.
-Don’t worry — this is a common thing for indie games without a verified certificate.
-👉 Click **“More Info”** → **“Run Anyway”** to start the game.
+Windows may show a "Windows protected your PC" warning on first launch because the executable isn't signed with a verified certificate. If you trust the download, select **More info**, then **Run anyway**.
 
-👨‍💻 Made By One Dev
-• Code: 100% original Python
-• Art: Pixel-by-pixel in Aseprite
-• Music: BeepBox bangers
-• Roasts + Voice logic: Fully written + programmed manually
+### Run from source
 
-No templates. No teams. Just one dev, real passion (and a lot of free time I guess).
+The game is designed for Windows and runs full screen.
 
-🎮 Running the Game
-Clone or download the repo, then:
-
-Install dependencies:
+```bash
+git clone https://github.com/adityapawar1123/The-Perfect-Guess-Game--Python-Project.git
+cd "The-Perfect-Guess-Game--Python-Project/The Perfect Guess Game/TPG 5.0"
 pip install pygame pyttsx3
-
-Run the game:
 python main.py
+```
 
-Or just grab the .exe from the Releases or Itch.io page if you don’t want to run the code manually.
+To start the story over, follow the reset values in [`new_game.txt`](new_game.txt). It contains mild spoilers.
 
-💾 Build Info
-The game was packaged using PyInstaller --onedir intentionally, so players can:
-• Modify/replace data if corrupted
-• Peek into the structure
-• Mod it, if they’re brave
+## Version history
 
-📜 Version Highlights
-Full changelog lives inside the in-game README.txt, but here’s the short version:
+| Version | Milestone |
+|---|---|
+| 1.0 | Command-line original |
+| 2.0 | Voice |
+| 3.0 | Expanded roasts |
+| 4.0 | Timebound, Gaslight and Endgame modes |
+| 5.0 | Pygame interface overhaul |
+| 5.1 | Aftermath update |
+| 5.2 | Custom ranges and final polish |
 
-v1.0 - CLI Origins
-v2.0 - Voice Edition
-v3.0 - Roasts Enhanced (all the version till here will be found in Mini Projects repo)
-v4.0 - Timebound, Gaslight & Endgame Modes
-v5.0 - Pygame UI overhaul
-v5.1 - Aftermath update
-v5.2 - Custom ranges, polish, final release
+Versions 1.0 to 3.0 are in my [Mini-Projects](https://github.com/adityapawar1123/Mini-Projects) repository.
 
-🌐 Links
-• GitHub: https://github.com/adityapawar1123/The-Perfect-Guess-Game--Python-Project
-• Trailer: https://youtu.be/wmpNIwv5Z0A
-• Itch.io: https://drdev1123.itch.io/the-perfect-guess
-• Latest Release: (Check repo releases tab)
+## Why I made this
 
-🧪 Bug Reports / Contact
-• Instagram DM: @aditya_pawar1123
-• Or file an Issue here on GitHub
+This was my first real project, and I'm proud that I didn't quit. It taught me that finishing something is its own skill: building the art, sound, writing and code, then packaging it so other people can play.
 
-📖 License
-MIT License.
-Open-source because... why not?
-Mod it. Learn from it. Roast your own friends.
+If you're a developer or a gamer with an idea of your own, keep building.
 
-🌟 Final Words
-“This was my ever real project. I'm just proud that I didn't quit.”
-  -Aditya Pawar aka Dr. Dev
+*Kate would be proud. Probably.*
 
-So if you’re reading this and you're a dev or a gamer with a dream?
-Keep building. Keep playing.  
-One perfect guess at a time.
-  
-  -Kate would be proud. (probably)
+## Feedback
+
+Found a bug or have a suggestion? Open an issue here, or message me on Instagram: [@aditya_pawar1123](https://instagram.com/aditya_pawar1123).
+
+## License
+
+MIT
+
+**Aditya Pawar (Dr. Dev)**
